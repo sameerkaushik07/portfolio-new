@@ -1,1125 +1,340 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Portfolio - Sameer Kaushik</title>
-
-    <!-- Bootstrap CSS & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-          crossorigin="anonymous">
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <style type="text/css">
-      :root {
-        --bg-main: #020617;         /* dark navy */
-        --bg-secondary: #020617;
-        --accent: #22c55e;          /* green */
-        --accent-soft: rgba(34,197,94,0.12);
-        --accent-strong: rgba(34,197,94,0.6);
-        --text-primary: #e5e7eb;
-        --text-muted: #9ca3af;
-        --card-bg: rgba(15,23,42,0.85);
-        --border-subtle: rgba(148,163,184,0.4);
-        --shadow-soft: 0 18px 40px rgba(15,23,42,0.7);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
-        color: var(--text-primary);
-        min-height: 100vh;
-      }
-
-      a {
-        text-decoration: none;
-      }
-
-      /* Top background section */
-      .home {
-        min-height: 100vh;
-        background-image:
-          radial-gradient(circle at top left, rgba(34,197,94,0.28), transparent 55%),
-          radial-gradient(circle at bottom right, rgba(56,189,248,0.25), transparent 55%),
-          url("./images/backgrond-green.jpg");
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        position: relative;
-      }
-
-      .home::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to bottom, rgba(15,23,42,0.8), rgba(15,23,42,0.98));
-        z-index: 0;
-      }
-
-      /* Make all carousel slides same height so screen doesn't move */
-.carousel-fixed-height .carousel-item {
-  min-height: 320px;         /* mobile default */
-}
-
-@media (min-width: 768px) {
-  .carousel-fixed-height .carousel-item {
-    min-height: 380px;       /* bigger on desktop */
-  }
-}
-
-.carousel-fixed-height .carousel-item > div {
-  height: 100%;              /* inner content fills full height */
-}
-
-
-      /* NAVBAR */
-      .navbar-glass {
-        background: rgba(15,23,42,0.92) !important;
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(148,163,184,0.35);
-        border-radius: 999px;
-        box-shadow: 0 10px 40px rgba(15,23,42,0.7);
-      }
-
-      .navbar-brand-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(circle at top, #22c55e, #15803d);
-        color: white;
-        box-shadow: 0 0 18px rgba(34,197,94,0.6);
-      }
-
-      .nav-link {
-        position: relative;
-        padding: 0.25rem 0.75rem !important;
-        margin: 0 0.2rem;
-        border-radius: 999px;
-        font-weight: 500;
-        color: var(--text-muted) !important;
-        font-size: 0.95rem;
-      }
-
-      .nav-link.active,
-      .nav-link:hover {
-        color: #ecfeff !important;
-        background: rgba(34,197,94,0.13);
-      }
-
-      .nav-link span {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-      }
-
-      .nav-time {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        white-space: nowrap;
-      }
-
-      /* HERO SECTION */
-      .hero-section {
-        position: relative;
-        z-index: 1;
-        padding: 5rem 0 3rem;
-      }
-
-      .hero-card {
-        border-radius: 30px;
-        background: radial-gradient(circle at top left, rgba(34,197,94,0.16), transparent 55%),
-                    radial-gradient(circle at bottom right, rgba(56,189,248,0.18), transparent 55%),
-                    rgba(15,23,42,0.9);
-        border: 1px solid rgba(148,163,184,0.5);
-        box-shadow: var(--shadow-soft);
-      }
-
-      .hero-avatar {
-        width: 130px;
-        height: 130px;
-        border-radius: 999px;
-        border: 3px solid rgba(34,197,94,0.75);
-        padding: 4px;
-        box-shadow: 0 0 30px rgba(34,197,94,0.7);
-        object-fit: cover;
-        background: radial-gradient(circle at top, #22c55e, #0f172a);
-      }
-
-      .hero-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        border-radius: 999px;
-        padding: 0.25rem 0.75rem;
-        font-size: 0.8rem;
-        background: rgba(15,23,42,0.9);
-        border: 1px solid rgba(34,197,94,0.6);
-        color: var(--accent);
-      }
-
-      .hero-title {
-        font-size: clamp(2rem, 3.3vw, 2.6rem);
-        font-weight: 700;
-        letter-spacing: 0.03em;
-      }
-
-      .hero-highlight {
-        background: linear-gradient(to right, #22c55e, #a855f7, #0ea5e9);
-        -webkit-background-clip: text;
-        color: transparent;
-      }
-
-      .hero-subtext {
-        color: var(--text-muted);
-        max-width: 420px;
-      }
-
-      .hero-buttons .btn {
-        border-radius: 999px;
-        padding-inline: 1.4rem;
-        padding-block: 0.6rem;
-        font-size: 0.95rem;
-        font-weight: 500;
-      }
-
-      .btn-primary-soft {
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        border: none;
-        color: #ecfeff;
-        box-shadow: 0 10px 25px rgba(34,197,94,0.6);
-      }
-
-      .btn-primary-soft:hover {
-        opacity: 0.95;
-        box-shadow: 0 18px 35px rgba(34,197,94,0.8);
-      }
-
-      .btn-outline-soft {
-        border-radius: 999px;
-        border: 1px solid rgba(148,163,184,0.8);
-        background: rgba(15,23,42,0.9);
-        color: var(--text-primary);
-      }
-
-      .btn-outline-soft:hover {
-        background: rgba(15,23,42,1);
-        border-color: var(--accent);
-        color: #ecfeff;
-      }
-
-      /* Carousel card */
-      .carousel-card {
-        border-radius: 24px;
-        background: rgba(15,23,42,0.95);
-        border: 1px solid rgba(148,163,184,0.5);
-        box-shadow: var(--shadow-soft);
-        overflow: hidden;
-      }
-
-      .carousel1 {
-        height: 100%;
-        background-image: url("./images/background-yellow.jpg");
-        background-size: cover;
-        background-position: center;
-        border-radius: 20px;
-        overflow: hidden;
-      }
-
-      .social-badges a img {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .social-badges a img:hover {
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 12px 25px rgba(15,23,42,0.8);
-      }
-
-      .resume-thumb {
-        border-radius: 12px;
-        box-shadow: 0 16px 30px rgba(15,23,42,0.9);
-        border: 1px solid rgba(148,163,184,0.6);
-      }
-
-      /* SECTION HEADINGS */
-      section {
-        position: relative;
-        z-index: 1;
-      }
-
-      .section-title {
-        text-align: center;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        font-size: 0.9rem;
-        color: var(--accent);
-        margin-bottom: 0.25rem;
-      }
-
-      .section-heading {
-        text-align: center;
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-      }
-
-      .section-heading span {
-        background: linear-gradient(to right, #22c55e, #0ea5e9);
-        -webkit-background-clip: text;
-        color: transparent;
-      }
-
-      /* OFFCANVAS: Personal Info */
-      .offcanvas-custom {
-        background: radial-gradient(circle at top, #0f172a, #020617);
-        color: var(--text-primary);
-      }
-
-      .offcanvas-header-custom {
-        background: linear-gradient(135deg, #22c55e, #0ea5e9);
-        border-radius: 0 0 18px 18px;
-        padding-block: 1rem;
-      }
-
-      .personal-detail-div {
-        background: rgba(15,23,42,0.95);
-        border-radius: 18px;
-        border: 1px solid var(--border-subtle);
-      }
-
-      .personal-detail-div dt {
-        color: var(--accent);
-        margin-top: 0.6rem;
-      }
-
-      .personal-detail-div a {
-        color: #38bdf8;
-      }
-
-      /* EDUCATION */
-      .education-card {
-        max-width: 900px;
-        margin-inline: auto;
-      }
-
-      .accordion-button {
-        background: rgba(15,23,42,0.9);
-        color: var(--text-primary);
-        font-weight: 600;
-      }
-
-      .accordion-button:not(.collapsed) {
-        color: #ecfeff;
-        background: linear-gradient(135deg, rgba(34,197,94,0.35), rgba(56,189,248,0.25));
-        box-shadow: inset 0 0 0 1px rgba(34,197,94,0.4);
-      }
-
-      .accordion-body {
-        background: rgba(15,23,42,0.9);
-        color: var(--text-muted);
-      }
-
-      /* SKILLS */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-        gap: 1.2rem;
-      }
-
-      .skill-card {
-        border-radius: 16px;
-        padding: 0.9rem 0.75rem;
-        background: radial-gradient(circle at top, rgba(34,197,94,0.18), rgba(15,23,42,0.95));
-        border: 1px solid rgba(148,163,184,0.4);
-        box-shadow: 0 8px 20px rgba(15,23,42,0.8);
-        text-align: center;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      }
-
-      .skill-card:hover {
-        transform: translateY(-4px);
-        border-color: var(--accent-strong);
-        box-shadow: 0 16px 30px rgba(34,197,94,0.55);
-      }
-
-      .skill-card img {
-        max-width: 70px;
-        max-height: 70px;
-        border-radius: 12px;
-        margin-bottom: 0.45rem;
-      }
-
-      .skill-name {
-        font-size: 0.9rem;
-        font-weight: 600;
-      }
-
-      /* PROJECTS */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .project-card {
-        background: var(--card-bg);
-        border-radius: 18px;
-        overflow: hidden;
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-soft);
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-      }
-
-      .project-card:hover {
-        transform: translateY(-6px) scale(1.01);
-        border-color: var(--accent-strong);
-        box-shadow: 0 24px 45px rgba(15,23,42,0.9);
-      }
-
-      .project-img-wrapper {
-        overflow: hidden;
-      }
-
-      .project-img-wrapper img {
-        width: 100%;
-        height: auto;
-        display: block;
-        transition: transform 0.25s ease;
-      }
-
-      .project-card:hover .project-img-wrapper img {
-        transform: scale(1.05);
-      }
-
-      .project-tag {
-        display: inline-block;
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 0.15rem 0.6rem;
-        border-radius: 999px;
-        background: rgba(15,23,42,0.9);
-        border: 1px solid rgba(148,163,184,0.5);
-        color: var(--text-muted);
-      }
-
-      /* Utility spacing */
-      .section-padding {
-        padding-block: 3.5rem;
-      }
-
-      footer {
-        border-top: 1px solid rgba(31,41,55,0.9);
-        padding-block: 1.4rem;
-        margin-top: 2rem;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-      }
-
-      /* Responsive tweaks */
-      @media (max-width: 991.98px) {
-        .hero-section {
-          padding-top: 4.5rem;
-        }
-
-        .navbar-glass {
-          border-radius: 20px;
-        }
-      }
-
-      @media (max-width: 575.98px) {
-        .hero-card {
-          border-radius: 22px;
-          padding-inline: 1.25rem !important;
-        }
-
-        .hero-avatar {
-          width: 110px;
-          height: 110px;
-        }
-      }
-    </style>
-
-    <script type="text/javascript">
-      function bodyload(){
-        var dept = new Date();
-        var day = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-        var month = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        document.getElementById("date").innerHTML =
-          day[dept.getDay()] + " " + dept.getDate() + " " + month[dept.getMonth()] + " " + dept.getFullYear();
-
-        setInterval(function(){
-          var time = new Date();
-          document.getElementById("time").innerHTML = time.toLocaleTimeString();
-        }, 1000);
-      }
-    </script>
-  </head>
-
-  <body onload="bodyload()">
-    <div class="home" id="top">
-      <!-- NAVBAR -->
-      <div class="container position-sticky top-0 pt-3" style="z-index: 10;">
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-glass px-3 px-md-4">
-          <div class="container-fluid px-0">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
-              <span class="navbar-brand-icon">
-                <i class="bi bi-code-slash fs-5"></i>
-              </span>
-              <span class="d-none d-sm-inline fw-semibold">Sameer Kaushik</span>
-            </a>
-
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav" aria-controls="navbarNav"
-                    aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-              <ul class="navbar-nav mb-2 mb-lg-0">
-                <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="#skills">
-                    <span><i class="bi bi-lightning-charge"></i> Skills</span>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#projects">
-                    <span><i class="bi bi-grid-3x3-gap"></i> Projects</span>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#education">
-                    <span><i class="bi bi-mortarboard"></i> Education</span>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" data-bs-toggle="offcanvas" href="#offcanvasExample"
-                     role="button" aria-controls="offcanvasExample">
-                    <span><i class="bi bi-card-list"></i> Personal Info</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="d-none d-md-flex flex-column text-end nav-time ms-3">
-              <span id="date"></span>
-              <span id="time"></span>
-            </div>
-          </div>
-        </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sameer Kaushik, full stack developer and Programmer Analyst at Cognizant. Explore web development, data engineering and RAG projects.">
+  <title>Sameer Kaushik | Full Stack Developer</title>
+  <link rel="icon" href="./images/favicon.ico">
+  <link rel="stylesheet" href="./portfolio.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">SK</span> Sameer Kaushik</a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-resume" href="./images/Resume.pdf">Résumé ↗</a>
       </div>
+    </nav>
+  </header>
 
-      <!-- HERO SECTION -->
-      <section class="hero-section">
-        <div class="container">
-          <div class="row g-4 align-items-center">
-            <!-- Left: Intro -->
-            <div class="col-lg-6">
-              <div class="hero-card p-4 p-md-5 h-100 d-flex flex-column gap-3">
-                <div class="d-flex align-items-center gap-3">
-                  <img src="./images/my pic.jpg" alt="Sameer Kaushik" class="hero-avatar">
-                  <div>
-                    <div class="hero-pill">
-                      <i class="bi bi-circle-fill" style="font-size: 0.55rem;"></i>
-                      Open to Web Developer roles
-                    </div>
-                    <h1 class="hero-title mt-3 mb-2">
-                      Hi, I'm <span class="hero-highlight">Sameer Kaushik</span>
-                    </h1>
-                  </div>
-                </div>
-
-                <div class="mt-2">
-                  <span id="element" class="fw-semibold"></span>
-                </div>
-
-                <p class="hero-subtext mt-2">
-                  A passionate <strong>UI Full Stack Web Developer (MERN)</strong> learner,
-                  building responsive, user-friendly web applications with modern tools like
-                  <strong>React</strong>, <strong>Node.js</strong>, <strong>MongoDB</strong>, and more.
-                </p>
-
-                <div class="hero-buttons d-flex flex-wrap gap-3 mt-3">
-                  <a href="#projects" class="btn btn-primary-soft d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-briefcase"></i> View Practice Projects
-                  </a>
-                  <a class="btn btn-outline-soft d-inline-flex align-items-center gap-2"
-                     data-bs-toggle="offcanvas" href="#offcanvasExample">
-                    <i class="bi bi-person-lines-fill"></i> Personal Details
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Carousel (Connect + Resume) -->
-            <div class="col-lg-6">
-              <div class="carousel-card p-3 p-md-4">
-               <div id="carouselExampleAutoplaying" class="carousel slide carousel-fixed-height" >
-                  <div class="carousel-inner" style="min-height: 270px;">
-                    <!-- Connect -->
-                    <div class="carousel-item">
-                      <div class="carousel1 d-flex flex-column justify-content-center align-items-center p-4 h-100">
-                        <h2 class="fw-bold mb-3 text-dark text-center">
-                          Connect with <span class="text-success">Me</span>
-                        </h2>
-                        <p class="text-dark text-center mb-3" style="max-width: 420px;">
-                          Let's collaborate, learn, and build amazing interfaces together.
-                          Reach me on these platforms:
-                        </p>
-                        <div class="d-flex flex-row flex-wrap justify-content-center align-items-center gap-3 social-badges mt-2">
-                          <a href="https://github.com/sameerkaushik07" target="_blank" rel="noreferrer">
-                            <img src="./images/github.JPG" height="80" width="130" alt="GitHub" class="rounded-3">
-                          </a>
-                          <a href="https://t.me/@sameerkaushik07" target="_blank" rel="noreferrer">
-                            <img src="./images/tellegram.JPG" height="80" width="130" alt="Telegram" class="rounded-3">
-                          </a>
-                          <a id="linkedin" href="https://in.linkedin.com/in/sameer-kaushik-2a1a5931b" target="_blank" rel="noreferrer">
-                            <img src="./images/linkedin.png" height="80" width="130" alt="LinkedIn" class="rounded-3">
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Resume -->
-                    <div class="carousel-item active">
-                      <div class="carousel1 d-flex flex-column justify-content-center align-items-center p-4 h-100">
-                        <div class="text-center fw-bold fs-4 text-dark mb-2">Resume</div>
-                        <img src="./images/Resumejpg.jpg"
-                             class="resume-thumb mb-3"
-                             style="width: 70%; max-width: 360px;"
-                             alt="resume preview">
-                        <a href="./images/Resume.pdf"
-                           download="Sameer_Kaushik_CV"
-                           class="btn btn-sm btn-dark d-inline-flex align-items-center gap-2">
-                          <i class="bi bi-download"></i> Download Resume
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button class="carousel-control-prev" type="button"
-                          data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                  </button>
-                  <button class="carousel-control-next" type="button"
-                          data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+  <main class="container">
+    <div class="hero">
+      <section class="intro" aria-labelledby="intro-title">
+        <p class="role">Full Stack Developer</p>
+        <h1 id="intro-title">Sameer Kaushik</h1>
+        <p class="intro-copy">
+          I build responsive web applications, REST APIs, and database-backed features using React, Node.js,
+          Python, and PostgreSQL. As a Programmer Analyst at Cognizant, I work on data processing and
+          management with Databricks and PySpark.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+          <a class="button" href="./images/Resume.pdf" download="Sameer_Kaushik_Resume.pdf">Download résumé</a>
         </div>
       </section>
 
-      <!-- PERSONAL DETAILS OFFCANVAS -->
-      <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1"
-           id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-        <div class="offcanvas-header offcanvas-header-custom">
-          <h5 class="offcanvas-title text-center w-100 text-white fw-semibold" id="offcanvasExampleLabel">
-            Personal Details
-          </h5>
-          <button type="button" class="btn-close btn-close-white"
-                  data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-          <div class="personal-detail-div p-4">
-            <dl>
-              <dt>Name</dt>
-              <dd>Sameer Kaushik</dd>
-
-              <dt>Date of birth</dt>
-              <dd>03 July 2002</dd>
-
-              <dt>Father's Name</dt>
-              <dd>Mr. Rajendra Kaushik</dd>
-
-              <dt>Permanent Address</dt>
-              <dd>
-                Vill.-Chakarbhatha Basti, Block-Bilha, Dist.-Bilaspur, Chhattisgarh
-                <div class="bi bi-geo-alt ms-1">
-                  <a href="https://maps.app.goo.gl/AkSQwCgYwmn1jp4f9?g_st=aw" target="_blank" rel="noreferrer">
-                    See on Google Maps
-                  </a>
-                </div>
-              </dd>
-
-              <dt>Residential Address</dt>
-              <dd>
-                7-1-148, Srinivasa Nagar, Ameerpet, Hyderabad, Telangana 500038
-                <div class="bi bi-geo-alt ms-1">
-                  <a href="https://maps.app.goo.gl/eikBht2oKEFPmvfX7?g_st=aw" target="_blank" rel="noreferrer">
-                    See on Google Maps
-                  </a>
-                </div>
-              </dd>
-            </dl>
-
-            <dl class="mt-3">
-              <dt><i class="bi bi-phone"></i> Phone</dt>
-              <dd>+91 9630573181</dd>
-
-              <dt><i class="bi bi-envelope"></i> Email</dt>
-              <dd>sameerkaushik3180@gmail.com</dd>
-            </dl>
-
-            <dl class="mt-3">
-              <dt>Hobbies</dt>
-              <dd><i class="bi bi-music-note-beamed"></i> Listening to music</dd>
-              <dd><i class="bi bi-controller"></i> Playing PUBG</dd>
-              <dd><i class="bi bi-film"></i> Watching movies</dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-
-      <!-- EDUCATION -->
-      <section id="education" class="section-padding">
-        <div class="container">
-          <p class="section-title">Education</p>
-          <h2 class="section-heading">Educational <span>Background</span></h2>
-
-          <div class="education-card mt-4">
-            <div class="accordion accordion-flush" id="accordionFlushExample">
-              <!-- 10th -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOne">
-                  <button class="accordion-button collapsed" type="button"
-                          data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"
-                          aria-expanded="false" aria-controls="flush-collapseOne">
-                    10th Standard
-                  </button>
-                </h2>
-                <div id="flush-collapseOne" class="accordion-collapse collapse"
-                     aria-labelledby="headingOne" data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    <dl>
-                      <dt>School Name</dt>
-                      <dd>DAV Mukhyamantri Public School, Godhi, Bilha, Bilaspur, Chhattisgarh</dd>
-
-                      <dt>Duration</dt>
-                      <dd>July 2017 – May 2018</dd>
-
-                      <dt>Result</dt>
-                      <dd>62%</dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 12th -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingTwo">
-                  <button class="accordion-button collapsed" type="button"
-                          data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo"
-                          aria-expanded="false" aria-controls="flush-collapseTwo">
-                    12th Standard
-                  </button>
-                </h2>
-                <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                     aria-labelledby="headingTwo" data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    <dl>
-                      <dt>School Name</dt>
-                      <dd>DAV Mukhyamantri Public School, Godhi, Bilha, Bilaspur, Chhattisgarh</dd>
-
-                      <dt>Duration</dt>
-                      <dd>July 2019 – July 2020</dd>
-
-                      <dt>Result</dt>
-                      <dd>69%</dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Graduation -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingThree">
-                  <button class="accordion-button collapsed" type="button"
-                          data-bs-toggle="collapse" data-bs-target="#flush-collapseThree"
-                          aria-expanded="false" aria-controls="flush-collapseThree">
-                    Graduation
-                  </button>
-                </h2>
-                <div id="flush-collapseThree" class="accordion-collapse collapse"
-                     aria-labelledby="headingThree" data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    <dl>
-                      <dt>College Name</dt>
-                      <dd>Govt. E. Raghavendra Rao PG Science College, Bilaspur, Chhattisgarh</dd>
-
-                      <dt>Course</dt>
-                      <dd>Bachelor of Computer Application (BCA)</dd>
-
-                      <dt>Duration</dt>
-                      <dd>2021 – 2024</dd>
-
-                      <dt>Result</dt>
-                      <dd>65.4%</dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Training -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingFour">
-                  <button class="accordion-button collapsed" type="button"
-                          data-bs-toggle="collapse" data-bs-target="#flush-collapseFour"
-                          aria-expanded="false" aria-controls="flush-collapseFour">
-                    Training
-                  </button>
-                </h2>
-                <div id="flush-collapseFour" class="accordion-collapse collapse"
-                     aria-labelledby="headingFour" data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    <dl>
-                      <dt>Institution</dt>
-                      <dd>Naresh IT, Ameerpet, Hyderabad, Telangana</dd>
-                    </dl>
-                    <p class="fw-semibold mb-0">
-                      Pursuing UI Full Stack Web Development with React.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div> <!-- accordion -->
-          </div>
-        </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section id="skills" class="section-padding">
-        <div class="container">
-          <p class="section-title">Skills</p>
-          <h2 class="section-heading">Technical <span>Stack</span></h2>
-
-          <div class="row align-items-start g-4 mt-3">
-            <div class="col-lg-5">
-              <div class="mb-4">
-                <h5 class="fw-semibold mb-2">
-                  <i class="bi bi-quote fs-4 text-success me-1"></i>
-                  <span id="quote"></span>
-                </h5>
-              </div>
-              <p class="text-secondary">
-                I enjoy building full-stack applications and bringing clean UI designs to life.
-                Below are the tools and technologies I have been practicing with regularly.
-              </p>
-            </div>
-
-            <div class="col-lg-7">
-              <div class="skills-grid">
-                <div class="skill-card">
-                  <img src="./images/bootstrap.JPG" alt="Bootstrap">
-                  <div class="skill-name">Bootstrap</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/html.JPG" alt="HTML">
-                  <div class="skill-name">HTML</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/css.JPG" alt="CSS">
-                  <div class="skill-name">CSS</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/js.JPG" alt="JavaScript">
-                  <div class="skill-name">JavaScript</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/mongodb.jpeg" alt="MongoDB">
-                  <div class="skill-name">MongoDB</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/expressjs.png" alt="ExpressJS">
-                  <div class="skill-name">Express.js</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/react.png" alt="ReactJS">
-                  <div class="skill-name">React</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/nodejs.JPG" alt="NodeJS">
-                  <div class="skill-name">Node.js</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/my sql.png" alt="MySQL">
-                  <div class="skill-name">MySQL</div>
-                </div>
-                <div class="skill-card">
-                  <img src="./images/photoshop.JPG" alt="Photoshop">
-                  <div class="skill-name">Photoshop</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section id="projects" class="section-padding">
-        <div class="container">
-          <p class="section-title">Learning Time</p>
-          <h2 class="section-heading">My Practice <span>Works</span></h2>
-
-          <div class="projects-grid mt-4">
-            <!-- Fakestore -->
-            <article class="project-card">
-              <a href="./fakestore-api.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/fakestore.png" alt="Fakestore API Project">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">FakestoreAPI</h5>
-                  <span class="project-tag">API</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Product listing UI powered by Fakestore API.
-                </p>
-              </div>
-            </article>
-
-            <!-- EMI Calculator -->
-            <article class="project-card">
-              <a href="./emi-claculator.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/emi-calculator.png" alt="EMI Calculator">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">EMI Calculator</h5>
-                  <span class="project-tag">Utility</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Calculate monthly EMI based on input parameters.
-                </p>
-              </div>
-            </article>
-
-            <!-- Amazon Login Page -->
-            <article class="project-card">
-              <a href="./amazon-login-page.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/amazon-login-page.png" alt="Amazon Login Page">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Amazon Login Page</h5>
-                  <span class="project-tag">UI Clone</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  A clone of Amazon login page built with HTML & CSS.
-                </p>
-              </div>
-            </article>
-
-            <!-- Amazon Page -->
-            <article class="project-card">
-              <a href="./amazon-page.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/amazon-page.png" alt="Amazon Page">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Amazon Page</h5>
-                  <span class="project-tag">UI Clone</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Practice layout inspired by Amazon's home page.
-                </p>
-              </div>
-            </article>
-
-            <!-- Weather API -->
-            <article class="project-card">
-              <a href="./weather-api.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/weather-API.png" alt="Weather API">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">WeatherAPI</h5>
-                  <span class="project-tag">API</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Weather details fetched from public API.
-                </p>
-              </div>
-            </article>
-
-            <!-- Shopper -->
-            <article class="project-card">
-              <a href="./shopper.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/shopper.png" alt="Shopper">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Shopper</h5>
-                  <span class="project-tag">E-commerce UI</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Basic shopping UI layout exploring cards and grids.
-                </p>
-              </div>
-            </article>
-
-            <!-- Stopwatch -->
-            <article class="project-card">
-              <a href="./stop-watch.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/stopwatch.png" alt="Stopwatch">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Stopwatch</h5>
-                  <span class="project-tag">JS Logic</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Simple stopwatch built using JavaScript timers.
-                </p>
-              </div>
-            </article>
-
-            <!-- Ticket Admin -->
-            <article class="project-card">
-              <a href="./ticketadmin.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/ticket admin.png" alt="Ticket Admin">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Ticket Admin</h5>
-                  <span class="project-tag">Dashboard</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Admin-style interface for managing tickets.
-                </p>
-              </div>
-            </article>
-
-            <!-- NASA API -->
-            <article class="project-card">
-              <a href="./nasa-api.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/nasa-api.png" alt="NASA API">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">NASA API</h5>
-                  <span class="project-tag">API</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Experimenting with NASA's public API.
-                </p>
-              </div>
-            </article>
-
-            <!-- Card -->
-            <article class="project-card">
-              <a href="./card.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/card.png" alt="Card design">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Card UI</h5>
-                  <span class="project-tag">UI</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Simple card layout for design practice.
-                </p>
-              </div>
-            </article>
-
-            <!-- Hotel Registration Form -->
-            <article class="project-card">
-              <a href="./hotel_registration_form.html">
-                <div class="project-img-wrapper">
-                  <img src="./images/hotel-registration form.png" alt="Hotel Registration Form">
-                </div>
-              </a>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="mb-0 text-white">Hotel Registration Form</h5>
-                  <span class="project-tag">Form</span>
-                </div>
-                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
-                  Form UI focusing on inputs and validation layout.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <footer class="mt-4">
-        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-          <span>© <span id="footer-year"></span> Sameer Kaushik. All rights reserved.</span>
-          <span>Built with ❤️ using HTML, CSS, JavaScript &amp; Bootstrap.</span>
-        </div>
-      </footer>
+      <figure class="hero-portrait">
+        <img class="portrait" src="./images/my%20pic.jpg" width="556" height="692" alt="Portrait of Sameer Kaushik">
+        <figcaption class="portrait-caption">Programmer Analyst at Cognizant</figcaption>
+      </figure>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
-            crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <section class="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Core technologies</h2>
+      <ul class="stack-list">
+        <li><img src="./images/brands/react.png" width="26" height="26" alt=""> React</li>
+        <li><img src="./images/brands/nodejs.png" width="26" height="26" alt=""> Node.js</li>
+        <li><img src="./images/brands/python.png" width="26" height="26" alt=""> Python</li>
+        <li><img src="./images/brands/typescript.png" width="26" height="26" alt=""> TypeScript</li>
+        <li><img src="./images/brands/postgresql.png" width="26" height="26" alt=""> PostgreSQL</li>
+        <li><img src="./images/brands/amazonwebservices.png" class="dark-logo" width="26" height="26" alt=""> AWS</li>
+        <li><img src="./images/brands/databricks.png" width="26" height="26" alt=""> Databricks</li>
+        <li><img src="./images/brands/docker.png" width="26" height="26" alt=""> Docker</li>
+      </ul>
+    </section>
 
-    <script>
-      // Typed text for hero
-     var typedElement = new Typed('#element', {
-  strings: [
-    "Hi, I'm Sameer Kaushik — a Web Developer."
-  ],
-  typeSpeed: 55,
-  backSpeed: 0,
-  showCursor: false,
-  loop: false
-});
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
 
+      <div class="project-group">
+        <h3>Personal projects</h3>
+        <div class="grid two-columns">
+          <article class="panel project reveal">
+            <a class="preview-link" href="./images/previews/store.webp"
+               data-preview="E-Commerce Website" aria-label="Enlarge E-Commerce Website preview">
+              <img src="./images/previews/store.webp" width="1200" height="750" loading="lazy" alt="SameerKart storefront with a featured clothing collection">
+              <span class="preview-tag">Storefront preview <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="project-body">
+              <h4>E-Commerce Website</h4>
+              <p>Developed and hosted a full-stack e-commerce website on AWS.</p>
+              <div class="actions">
+                <a href="https://github.com/sameerkaushik07/eCommerceApp" aria-label="E-Commerce Website source on GitHub">GitHub</a>
+                <a href="https://pqxq2272pp5dksvtf26aysgnua0wrtio.lambda-url.ap-south-1.on.aws/" aria-label="E-Commerce Website live demo on AWS">Live demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="panel project reveal">
+            <a class="preview-link" href="./images/previews/rag.webp"
+               data-preview="RAG-Based AI Video Search System" aria-label="Enlarge RAG-Based AI Video Search System preview">
+              <img src="./images/previews/rag.webp" width="1200" height="750" loading="lazy" alt="Illustrated terminal search returning timestamped lesson clips">
+              <span class="preview-tag">CLI illustration <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="project-body">
+              <h4>RAG-Based AI Video Search System</h4>
+              <p>Built a video search application that uses semantic retrieval and retrieval-augmented generation (RAG) to find relevant video content and answer natural-language questions.</p>
+              <a href="https://github.com/sameerkaushik07/RAG-Based-Video-Name-and-Timeline-Detection" aria-label="AI Video Search System source on GitHub">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
 
-      // Typed text for quote
-   var typedQuote = new Typed('#quote', {
-  strings: [
-    "Skill development is a lifelong process. Small improvements each day lead to great achievements over time."
-  ],
-  typeSpeed: 40,
-  backSpeed: 0,
-  showCursor: false,
-  loop: false
-});
+      <div class="project-group">
+        <h3>Professional projects</h3>
+        <div class="grid three-columns">
+          <article class="panel project reveal">
+            <a class="preview-link" href="./images/previews/academy.webp"
+               data-preview="Techsharthi Academy" aria-label="Enlarge Techsharthi Academy preview">
+              <img src="./images/previews/academy.webp" width="1200" height="750" loading="lazy" alt="Techsharthi Academy homepage with programs and student portal">
+              <span class="preview-tag">Site screenshot <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="project-body">
+              <h4>Techsharthi Academy</h4>
+              <p>Built responsive course-management interfaces and Node.js/Express REST APIs for PostgreSQL course records. Integrated JWT authentication and Razorpay payments.</p>
+              <a href="https://techsharthiacademy.com/" aria-label="Visit the Techsharthi Academy website">Project website</a>
+            </div>
+          </article>
+          <article class="panel project reveal">
+            <a class="preview-link" href="./images/previews/astro.webp"
+               data-preview="AstroSharthi" aria-label="Enlarge AstroSharthi preview">
+              <img src="./images/previews/astro.webp" width="1200" height="750" loading="lazy" alt="AstroSharthi homepage and astrology tools">
+              <span class="preview-tag">Site screenshot <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="project-body">
+              <h4>AstroSharthi</h4>
+              <p>Integrated Google OAuth sign-in and Razorpay payments, connected pages to backend APIs, improved mobile layouts, and resolved 30+ bugs.</p>
+              <a href="https://www.bestastro.in/" aria-label="Visit the AstroSharthi website">Project website</a>
+            </div>
+          </article>
+          <article class="panel project reveal">
+            <a class="preview-link" href="./images/previews/skin.webp"
+               data-preview="SkinClaro" aria-label="Enlarge SkinClaro preview">
+              <img src="./images/previews/skin.webp" width="1200" height="750" loading="lazy" alt="SkinClaro workflow showing how skin analysis works">
+              <span class="preview-tag">Site screenshot <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="project-body">
+              <h4>SkinClaro</h4>
+              <p>Built responsive interfaces for tracking skin conditions and integrated APIs that connect the interface to an LLM-based backend.</p>
+              <a href="https://skinclaro.com/" aria-label="Visit the SkinClaro website">Project website</a>
+            </div>
+          </article>
+        </div>
+      </div>
 
+      <details class="panel practice">
+        <summary>Earlier web development demos</summary>
+        <ul class="practice-grid">
+          <li>
+            <a class="practice-card" href="./fakestore-api.html">
+              <img src="./images/previews/demos/fakestore.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Fake Store API</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./shopper.html">
+              <img src="./images/previews/demos/shopper.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Shopper</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./weather-api.html">
+              <img src="./images/previews/demos/weather-api.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Weather API</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./ticketadmin.html">
+              <img src="./images/previews/demos/ticket-admin.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Ticket Admin</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./emi-claculator.html">
+              <img src="./images/previews/demos/emi-calculator.webp" width="320" height="180" loading="lazy" alt="">
+              <span>EMI Calculator</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./nasa-api.html">
+              <img src="./images/previews/demos/nasa-api.webp" width="320" height="180" loading="lazy" alt="">
+              <span>NASA API</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./amazon-login-page.html">
+              <img src="./images/previews/demos/amazon-login-page.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Amazon Login Page</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./amazon-page.html">
+              <img src="./images/previews/demos/amazon-page.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Amazon Page</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./stop-watch.html">
+              <img src="./images/previews/demos/stopwatch.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Stopwatch</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./card.html">
+              <img src="./images/previews/demos/card.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Card UI</span>
+            </a>
+          </li>
+          <li>
+            <a class="practice-card" href="./hotel_registration_form.html">
+              <img src="./images/previews/demos/hotel-registration-form.webp" width="320" height="180" loading="lazy" alt="">
+              <span>Hotel Registration Form</span>
+            </a>
+          </li>
+        </ul>
+      </details>
+    </section>
 
-      // Footer year
-      document.getElementById('footer-year').textContent = new Date().getFullYear();
-    </script>
-  </body>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="grid two-columns">
+        <article class="panel reveal">
+          <div class="company-logo">
+            <img src="./images/brands/cognizant.png" alt="" width="130" height="36" loading="lazy">
+          </div>
+          <h3>Programmer Analyst · Cognizant</h3>
+          <p class="entry-meta">2026–Present · AstraZeneca project</p>
+          <ul class="entry-list">
+            <li>Use Databricks, PySpark, and Python for data processing and management.</li>
+            <li>Work with the project team to troubleshoot issues and meet data requirements.</li>
+          </ul>
+        </article>
+        <article class="panel reveal">
+          <div class="company-logo company-logo-dark">
+            <img src="./images/brands/techsharthi.png" alt="" width="130" height="36" loading="lazy">
+          </div>
+          <h3>Software Engineer Intern · Techsharthi Consultancy</h3>
+          <p class="entry-meta">February 2024–2026</p>
+          <ul class="entry-list">
+            <li>Contributed to web interfaces, REST APIs, database integration, authentication, and payments using React, Node.js, Express.js, Python, and PostgreSQL.</li>
+            <li>Participated in Agile sprints, testing, debugging, code reviews, and feature delivery.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <div class="grid three-columns">
+        <article class="panel skill">
+          <h3>Languages</h3>
+          <p>JavaScript, TypeScript, Python, C++</p>
+        </article>
+        <article class="panel skill">
+          <h3>Frontend</h3>
+          <p>React, HTML5, CSS3, Tailwind CSS, Bootstrap</p>
+        </article>
+        <article class="panel skill">
+          <h3>Backend &amp; APIs</h3>
+          <p>Node.js, Express.js, FastAPI, REST APIs, CRUD, JWT, Google OAuth, OTP, Razorpay</p>
+        </article>
+        <article class="panel skill">
+          <h3>Databases &amp; caching</h3>
+          <p>PostgreSQL, MySQL, MongoDB, Redis</p>
+        </article>
+        <article class="panel skill">
+          <h3>Cloud &amp; developer tools</h3>
+          <p>AWS (IAM, VPC, S3, Lambda, EC2, Redshift, DynamoDB), Git, GitHub, Docker</p>
+        </article>
+        <article class="panel skill">
+          <h3>Data engineering</h3>
+          <p>Databricks, PySpark, data processing, data management</p>
+        </article>
+        <article class="panel skill">
+          <h3>AI &amp; data science</h3>
+          <p>RAG, machine learning, deep learning, scikit-learn, TensorFlow, PyTorch, NumPy, Pandas, Matplotlib, data preprocessing</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="section grid two-columns credentials">
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ul class="panel credential-list">
+          <li>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p>Sikkim Manipal University · 2026–Present</p>
+          </li>
+          <li>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p>Govt. E. R. R. PG Science College, Bilaspur · 2021–2024</p>
+            <p>CGPA 6.5/10</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="certifications" aria-labelledby="certifications-title">
+        <h2 id="certifications-title">Certifications</h2>
+        <ul class="panel credential-list">
+          <li>
+            <h3><a href="https://drive.google.com/file/d/1RgBKj-IbbvTwM1etACI5RalBaQctrDYB/view?usp=sharing">Data Science Certification</a></h3>
+            <p>2026 · NumPy, Pandas, Matplotlib, scikit-learn, TensorFlow, PyTorch</p>
+          </li>
+          <li>
+            <h3><a href="https://drive.google.com/file/d/1A0e6aKP7Px6tKcWYMR8kL2F97o7SjGPj/view?usp=sharing">Full Stack Web Development Certification</a></h3>
+            <p>Naresh IT, Hyderabad · 2025–2026</p>
+          </li>
+          <li>
+            <h3><a href="https://drive.google.com/file/d/1tPeQUn63m2TXyrpp10bWtOhTjv9EYaJu/view?usp=drivesdk">E-Commerce Website Project Certificate</a></h3>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="panel contact-panel">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <div class="contact-links">
+            <a href="mailto:sameerkaushik3181@gmail.com">sameerkaushik3181@gmail.com</a>
+            <a href="tel:+919630573181">+91 96305 73181</a>
+            <a href="https://github.com/sameerkaushik07">GitHub</a>
+            <a href="https://www.linkedin.com/in/sameer-kaushik2a1a5931b/">LinkedIn</a>
+          </div>
+          <a class="button" href="./images/Resume.pdf" download="Sameer_Kaushik_Resume.pdf">Download résumé</a>
+        </div>
+        <a class="resume-preview" href="./images/Resume.pdf" aria-label="View Sameer Kaushik’s résumé (PDF)">
+          <img src="./images/Resumejpg.jpg" width="405" height="573" loading="lazy" alt="">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Sameer Kaushik</span>
+    <a href="#top">Back to top</a>
+  </footer>
+  <dialog class="preview-dialog" id="project-preview" aria-labelledby="preview-title">
+    <div class="preview-dialog-header">
+      <h2 id="preview-title">Project preview</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <img alt="">
+  </dialog>
+  <script src="./portfolio.js" defer></script>
+</body>
 </html>
-
-
